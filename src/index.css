@@ -1,1 +1,46 @@
 @import "tailwindcss";
+
+@theme {
+  --color-red: #c1121f;
+  --color-green: #2a9d8f;
+  --color-gold: #f4d35e;
+  --color-cream: #fefae0;
+  --color-dark: #1d1d1d;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-linear-to-br from-[#0f2a23] via-[#173f35] to-[#1f4d3f] text-cream;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-3.5 py-2 rounded-md text-base font-semibold border-0 cursor-pointer transition-all duration-300;
+  }
+
+  .btn--primary {
+    @apply px-8 py-3 bg-linear-to-r from-[#c62828] to-[#a31616] text-cream font-semibold shadow-lg;
+
+    @variant hover {
+      @apply shadow-[0_0_20px_rgba(198,40,40,0.7)] scale-105;
+    }
+  }
+
+  .btn--secondary {
+    @apply mt-3 px-6 py-2 border border-cream/40 text-cream;
+
+    @variant hover {
+      @apply border-[#f5c76a];
+    }
+
+    @variant disabled {
+      @apply opacity-40 cursor-not-allowed;
+    }
+  }
+
+  .btn--restart {
+    @apply bg-linear-120 from-green to-[#1f776e] text-white;
+  }
+}

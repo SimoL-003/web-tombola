@@ -34,47 +34,61 @@ function App() {
   }
 
   return (
-    <>
-      <h1 className="text-4xl text-center py-8 text-red-500">
+    <main className="bg-[#0a371b] min-h-screen text-cream">
+      <h1 className="text-4xl font-extrabold text-center text-[#f5c76a] drop-shadow-[0_0_12px_rgba(245,199,106,0.6)] mb-6 mb-4 py-10">
         La Tombola Online
       </h1>
 
-      {/* BOTTONI */}
-      <div className="flex justify-center gap-4 mb-8">
-        <button
-          onClick={() => extractNumber()}
-          className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 cursor-pointer"
-        >
-          Estrai Numero
-        </button>
+      <section className="flex justify-between w-[95%] max-w-6xl mx-auto">
+        {!gameOver && remainingNumbers.length > 0 && (
+          // TABELLONE
+          <>
+            <Board
+              allNumbers={allNumbers}
+              extractedNumbers={extractedNumbers}
+            />
 
-        <button
-          disabled={extractedNumbers.length < 15}
-          onClick={() => setGameOver(true)}
-          className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          Termina Partita
-        </button>
-      </div>
+            <div className="w-1/5 my-auto">
+              {/* BOTTONI */}
+              <div className="flex flex-col justify-center gap-4 mb-8">
+                <button
+                  onClick={() => extractNumber()}
+                  className="btn btn--primary"
+                >
+                  Estrai Numero
+                </button>
+
+                <button
+                  disabled={extractedNumbers.length < 15}
+                  onClick={() => setGameOver(true)}
+                  className="btn btn--secondary"
+                >
+                  Termina Partita
+                </button>
+              </div>
+
+              {/* NUMERO ESTRATTO */}
+              {extractedNumbers.length > 0 && (
+                <div className="mt-6 flex flex-col items-center gap-4">
+                  <span className="uppercase tracking-widest text-sm text-[#f5c76a]/80">
+                    Numero estratto
+                  </span>
+
+                  <div className="w-28 h-28 flex items-center justify-center rounded-2xl bg-linear-to-br from-gold to-[#e0b44f] text-5xl font-extrabold text-[#1f2933] shadow-[0_0_30px_rgba(245,199,106,0.8)]">
+                    {extractedNumbers[extractedNumbers.length - 1]}
+                  </div>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </section>
 
       {/* MODALE FINE PARTITA */}
-      {gameOver && <GameOverModal />}
-
-      {/* NUMERO ESTRATTO */}
-      {extractedNumbers.length > 0 && (
-        <div className="text-center mb-8">
-          <h2 className="text-2xl">Numero Estratto:</h2>
-          <div className="text-6xl font-bold text-red-600">
-            {extractedNumbers[extractedNumbers.length - 1]}
-          </div>
-        </div>
+      {(gameOver || remainingNumbers.length === 0) && (
+        <GameOverModal gameOver={gameOver} />
       )}
-
-      {!gameOver && (
-        // TABELLONE
-        <Board allNumbers={allNumbers} extractedNumbers={extractedNumbers} />
-      )}
-    </>
+    </main>
   );
 }
 
