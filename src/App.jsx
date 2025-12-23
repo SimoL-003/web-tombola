@@ -1,5 +1,6 @@
 import { useState } from "react";
 import GameOverModal from "./components/GameOverModal";
+import Board from "./components/Board";
 
 function App() {
   let allNumbers = [];
@@ -69,24 +70,10 @@ function App() {
         </div>
       )}
 
-      {/* TABELLONE */}
-      <div className="mx-8">
-        <ul className="grid grid-cols-10 gap-2">
-          {allNumbers.map((number) => {
-            const isExtracted = extractedNumbers.includes(number);
-            return (
-              <li
-                key={number}
-                className={`aspect-square m-2 rounded-2xl flex items-center justify-center text-xl font-bold ${
-                  isExtracted ? "bg-amber-500" : "bg-amber-200"
-                }`}
-              >
-                {number}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      {!gameOver && (
+        // TABELLONE
+        <Board allNumbers={allNumbers} extractedNumbers={extractedNumbers} />
+      )}
     </>
   );
 }
