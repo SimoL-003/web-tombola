@@ -1,4 +1,5 @@
 import { useState } from "react";
+import GameOverModal from "./components/GameOverModal";
 
 function App() {
   let allNumbers = [];
@@ -8,8 +9,7 @@ function App() {
 
   const [remainingNumbers, setRemainingNumbers] = useState(allNumbers);
   const [extractedNumbers, setExtractedNumbers] = useState([]);
-
-  console.log(remainingNumbers);
+  const [gameOver, setGameOver] = useState(false);
 
   function getRandomNumber() {
     return Math.floor(Math.random() * remainingNumbers.length);
@@ -19,7 +19,7 @@ function App() {
     const randomIndex = getRandomNumber();
     const randomNumber = remainingNumbers[randomIndex];
     if (remainingNumbers.length === 0) {
-      console.log("Tutti i numeri sono stati estratti");
+      setGameOver(true);
       return;
     }
 
@@ -47,10 +47,17 @@ function App() {
           Estrai Numero
         </button>
 
-        <button className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 cursor-pointer">
+        <button
+          disabled={extractedNumbers.length < 15}
+          onClick={() => setGameOver(true)}
+          className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        >
           Termina Partita
         </button>
       </div>
+
+      {/* MODALE FINE PARTITA */}
+      {gameOver && <GameOverModal />}
 
       {/* NUMERO ESTRATTO */}
       {extractedNumbers.length > 0 && (
